@@ -130,6 +130,4 @@ docs/
 
 ## Design docs
 
-- [`docs/plans/2026-04-18-multimodal-rag-design.md`](docs/plans/2026-04-18-multimodal-rag-design.md) — system design
-- [`docs/plans/2026-04-18-multimodal-rag-implementation.md`](docs/plans/2026-04-18-multimodal-rag-implementation.md) — task-by-task implementation plan
 - [`docs/report/report.md`](docs/report/report.md) — 2-page technical report

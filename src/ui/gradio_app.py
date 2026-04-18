@@ -46,7 +46,7 @@ def _build_ui():
         gr.Markdown("# IMF Article IV — Multi-Modal RAG\nAsk questions across text, tables, and figures.")
         with gr.Row():
             with gr.Column(scale=3):
-                chatbot = gr.Chatbot(height=520, type="messages")
+                chatbot = gr.Chatbot(height=520)
                 msg = gr.Textbox(label="Ask a question", placeholder="e.g., What's the projected deficit for 2026?")
                 submit = gr.Button("Send", variant="primary")
             with gr.Column(scale=2):
