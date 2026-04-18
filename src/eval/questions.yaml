@@ -1,0 +1,27 @@
+# Hand-crafted eval questions, 8 per modality = 24 total across the corpus.
+# Fill in the `doc` field with the matching PDF stem from data/pdfs/ once
+# ingestion is complete. `page` and `expected_context_pages` are 1-indexed.
+
+- id: q01
+  modality: text
+  doc: REPLACE_ME
+  page: 4
+  question: "What is the overarching policy priority identified in the report summary?"
+  expected_answer: "REPLACE_ME"
+  expected_context_pages: [4, 5]
+
+- id: q09
+  modality: table
+  doc: REPLACE_ME
+  page: 18
+  question: "What is the projected fiscal deficit in 2026?"
+  expected_answer: "REPLACE_ME (e.g., 5.2% of GDP)"
+  expected_context_pages: [18]
+
+- id: q17
+  modality: figure
+  doc: REPLACE_ME
+  page: 6
+  question: "According to the debt-trajectory chart, does public debt increase or decrease over 2025–2028?"
+  expected_answer: "REPLACE_ME"
+  expected_context_pages: [6]
