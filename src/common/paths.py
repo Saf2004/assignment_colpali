@@ -11,5 +11,8 @@ PAGES_DIR = DATA_DIR / "pages"
 INDEX_DIR = DATA_DIR / "index"
 CONFIGS_DIR = project_root() / "configs"
 
-for d in (PDFS_DIR, PAGES_DIR, INDEX_DIR):
-    d.mkdir(parents=True, exist_ok=True)
+
+def ensure_data_dirs() -> None:
+    """Create data directories if they don't exist. Call explicitly from entry points."""
+    for d in (PDFS_DIR, PAGES_DIR, INDEX_DIR):
+        d.mkdir(parents=True, exist_ok=True)
