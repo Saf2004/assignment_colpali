@@ -28,6 +28,7 @@ class IndexBuilder:
         self._bm25_corpus: list[list[str]] = []
         self._bm25_payloads: list[dict[str, Any]] = []
         self._page_count: int = 0
+        self._bm25: BM25Okapi | None = None
 
     def add_text_chunks(self, chunks: Sequence[TextChunk], vectors: np.ndarray) -> None:
         if not self.client.collection_exists(TEXT_COLLECTION):
@@ -81,17 +82,24 @@ class IndexBuilder:
         self._page_count += len(page_ids)
 
     def _save_bm25(self) -> None:
-        bm25 = BM25Okapi(self._bm25_corpus) if self._bm25_corpus else None
+        self._bm25 = BM25Okapi(self._bm25_corpus) if self._bm25_corpus else None
         with self.bm25_path.open("wb") as f:
-            pickle.dump({"bm25": bm25, "payloads": self._bm25_payloads}, f)
+            pickle.dump({"bm25": self._bm25, "payloads": self._bm25_payloads}, f)
 
-    def bm25_search(self, query: str, k: int = 20) -> list[dict[str, Any]]:
+    def _load_bm25(self) -> None:
+        if self._bm25 is not None:
+            return
+        if not self.bm25_path.exists():
+            return
         with self.bm25_path.open("rb") as f:
             state = pickle.load(f)
-        bm25: BM25Okapi = state["bm25"]
-        payloads: list[dict[str, Any]] = state["payloads"]
-        if bm25 is None:
+        self._bm25 = state["bm25"]
+        self._bm25_payloads = state["payloads"]
+
+    def bm25_search(self, query: str, k: int = 20) -> list[dict[str, Any]]:
+        self._load_bm25()
+        if self._bm25 is None:
             return []
-        scores = bm25.get_scores(_tokenize(query))
+        scores = self._bm25.get_scores(_tokenize(query))
         order = np.argsort(-scores)[:k]
-        return [{"score": float(scores[i]), **payloads[i]} for i in order if scores[i] > 0]
+        return [{"score": float(scores[i]), **self._bm25_payloads[i]} for i in order if scores[i] > 0]
