@@ -1,0 +1,31 @@
+# Core
+python-dotenv>=1.0
+pyyaml>=6.0
+pydantic>=2.6
+
+# PDF + text
+pymupdf>=1.24
+pymupdf4llm>=0.0.17
+tiktoken>=0.7
+
+# Embeddings
+sentence-transformers>=3.0
+colpali-engine>=0.3.4
+torch>=2.3
+torchvision>=0.18
+
+# Retrieval
+qdrant-client>=1.12
+rank-bm25>=0.2.2
+
+# Generation
+openai>=1.40
+httpx>=0.27
+
+# UI
+gradio>=4.44
+pillow>=10.3
+
+# Eval
+ragas>=0.2
+pandas>=2.2
