@@ -14,7 +14,10 @@ load_dotenv(project_root() / ".env")
 def load_yaml(name: str) -> dict[str, Any]:
     path = CONFIGS_DIR / name
     with path.open("r") as f:
-        return yaml.safe_load(f)
+        data = yaml.safe_load(f)
+    if not isinstance(data, dict):
+        raise ValueError(f"Config {name} did not parse to a dict (got {type(data).__name__})")
+    return data
 
 
 def env(key: str, default: str | None = None) -> str:
