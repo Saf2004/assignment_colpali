@@ -1,0 +1,9 @@
+text_embedder:
+  name: "BAAI/bge-small-en-v1.5"
+  dim: 384
+  normalize: true
+page_embedder:
+  name: "vidore/colpali-v1.3"
+  # fallback on OOM: "vidore/colsmolvlm-v0.1"
+  dtype: "float16"
+  batch_size: 2
