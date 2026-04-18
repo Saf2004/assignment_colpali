@@ -34,3 +34,16 @@ def test_bm25_retrieval_surfaces_matching_chunk(builder, chunks):
     hits = builder.bm25_search("inflation", k=1)
     assert len(hits) == 1
     assert hits[0]["chunk_id"] == "a:2:0"
+
+
+def test_add_text_chunks_accumulates_across_calls(builder):
+    chunks_a = [TextChunk("a:1:0", "a", "A", 1, "S", "fiscal policy alpha", 3)]
+    chunks_b = [TextChunk("b:1:0", "b", "B", 1, "S", "inflation beta", 2)]
+    vecs_a = np.eye(1, 384, dtype=np.float32)
+    vecs_b = np.eye(1, 384, k=1, dtype=np.float32)
+    builder.add_text_chunks(chunks_a, vecs_a)
+    builder.add_text_chunks(chunks_b, vecs_b)
+    hits_a = builder.bm25_search("fiscal", k=5)
+    hits_b = builder.bm25_search("inflation", k=5)
+    assert any(h["chunk_id"] == "a:1:0" for h in hits_a)
+    assert any(h["chunk_id"] == "b:1:0" for h in hits_b)

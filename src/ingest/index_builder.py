@@ -27,6 +27,7 @@ class IndexBuilder:
         self.bm25_path = Path(bm25_path)
         self._bm25_corpus: list[list[str]] = []
         self._bm25_payloads: list[dict[str, Any]] = []
+        self._page_count: int = 0
 
     def add_text_chunks(self, chunks: Sequence[TextChunk], vectors: np.ndarray) -> None:
         if not self.client.collection_exists(TEXT_COLLECTION):
@@ -34,9 +35,10 @@ class IndexBuilder:
                 TEXT_COLLECTION,
                 vectors_config=qm.VectorParams(size=vectors.shape[1], distance=qm.Distance.COSINE),
             )
+        start_id = len(self._bm25_payloads)
         points = [
             qm.PointStruct(
-                id=i,
+                id=start_id + i,
                 vector=vectors[i].tolist(),
                 payload={**asdict(c)},
             )
@@ -44,8 +46,8 @@ class IndexBuilder:
         ]
         self.client.upsert(TEXT_COLLECTION, points=points)
 
-        self._bm25_corpus = [_tokenize(c.markdown) for c in chunks]
-        self._bm25_payloads = [asdict(c) for c in chunks]
+        self._bm25_corpus.extend(_tokenize(c.markdown) for c in chunks)
+        self._bm25_payloads.extend(asdict(c) for c in chunks)
         self._save_bm25()
 
     def add_page_vectors(
@@ -66,15 +68,17 @@ class IndexBuilder:
                     ),
                 ),
             )
+        start_id = self._page_count
         points = [
             qm.PointStruct(
-                id=i,
+                id=start_id + i,
                 vector=multi_vectors[i].tolist(),
                 payload={**payloads[i], "page_id": page_ids[i]},
             )
             for i in range(len(page_ids))
         ]
         self.client.upsert(PAGE_COLLECTION, points=points)
+        self._page_count += len(page_ids)
 
     def _save_bm25(self) -> None:
         bm25 = BM25Okapi(self._bm25_corpus) if self._bm25_corpus else None
