@@ -1,0 +1,30 @@
+# Env & secrets
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Data (keep the folder, ignore contents)
+data/pdfs/*
+data/pages/*
+data/index/*
+!data/**/.gitkeep
+
+# ML artifacts
+*.pkl
+*.pt
+*.bin
+.cache/
+models/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
